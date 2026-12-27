@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hariharan Thangarasu — Data Engineer Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            chestnut: {
+              50: '#F8F1EC',
+              100: '#F1E4DA',
+              200: '#E4C8B4',
+              300: '#D6AD8F',
+              400: '#C99169',
+              500: '#BB7644',
+              600: '#965E36',
+              700: '#704729',
+              800: '#4B2F1B',
+              900: '#25180E',
+              950: '#1A1009',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased selection:bg-chestnut-200 selection:text-chestnut-950">
+
+  <div id="scrollProgress"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="rocket-doodle-layer" aria-hidden="true">
+    <svg class="rocket-trail" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <path id="rocketTrailPath" d="" />
+      <g class="rocket-doodle-stars" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g id="rocketTrailStars"></g>
+      </g>
+    </svg>
+    <div id="rocketDoodle" class="rocket-doodle-ship">
+      <svg viewBox="0 0 40 40">
+        <path d="M20 4c-5.2 4.2-8 10-8 17.2l8 7 8-7C28 14 25.2 8.2 20 4Z" fill="#fffaf5" stroke="#704729" stroke-width="1.8" />
+        <circle cx="20" cy="17" r="3" fill="#c99169" stroke="#704729" stroke-width="1.4" />
+        <path d="m12 19-5 5v6l8-4m13-7 5 5v6l-8-4" fill="#e4c8b4" stroke="#704729" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M17 28c-.4 3 1 6 3 8 2-2 3.4-5 3-8" fill="#bb7644" />
+        <path d="M19 29c-.2 2 .2 3.4 1 4.5.8-1.1 1.2-2.5 1-4.5" fill="#f3c879" />
+      </svg>
+    </div>
+  </div>
+
+  <header class="glass-nav fixed inset-x-0 top-0 z-40">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 text-chestnut-950">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-chestnut-700 font-mono text-sm font-bold text-chestnut-50">
+          HT
+        </span>
+        <span class="text-sm font-bold tracking-tight sm:text-base">Hariharan Thangarasu</span>
+      </a>
+
+      <nav class="hidden items-center gap-3 text-sm font-medium text-chestnut-800 md:flex lg:gap-6">
+        <a href="#projects" data-nav="projects" class="nav-link transition-colors hover:text-chestnut-600">Projects</a>
+        <a href="#experience" data-nav="experience" class="nav-link transition-colors hover:text-chestnut-600">Experience</a>
+        <a href="#skills" data-nav="skills" class="nav-link transition-colors hover:text-chestnut-600">Skills</a>
+        <a href="#certifications" data-nav="certifications" class="nav-link transition-colors hover:text-chestnut-600">Certifications</a>
+        <a href="#contact" data-nav="contact" class="nav-link transition-colors hover:text-chestnut-600">Get in Touch</a>
+      </nav>
+
+      <div class="hidden items-center gap-2.5 md:flex">
+        <a id="topViewResumeBtn" href="./Hariharan_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-chestnut-300 bg-white px-4 py-2 text-xs font-semibold text-chestnut-800 transition-colors hover:bg-chestnut-100">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+            <circle cx="12" cy="12" r="2.5" />
+          </svg>
+          View Resume
+        </a>
+        <a id="topDownloadResumeBtn" href="./Hariharan_Data_Engineer_Resume.pdf" download="Hariharan_Data_Engineer_Resume.pdf" class="btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+          </svg>
+          Download Resume
+        </a>
+      </div>
+
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-chestnut-200 bg-white/85 text-chestnut-900 md:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-chestnut-200/70 bg-chestnut-50/95 px-4 pb-4 pt-2 backdrop-blur-lg md:hidden">
+      <div class="flex flex-col gap-1 text-sm font-medium text-chestnut-900">
+        <a href="#projects" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-chestnut-100">Projects</a>
+        <a href="#experience" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-chestnut-100">Experience</a>
+        <a href="#skills" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-chestnut-100">Skills</a>
+        <a href="#certifications" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-chestnut-100">Certifications</a>
+        <a href="#contact" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-chestnut-100">Get in Touch</a>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <a href="./Hariharan_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-chestnut-300 bg-white px-4 py-2.5 text-center text-xs font-semibold text-chestnut-800 hover:bg-chestnut-100">
+          View Resume
+        </a>
+        <a href="./Hariharan_Data_Engineer_Resume.pdf" download="Hariharan_Data_Engineer_Resume.pdf" class="btn-primary flex-1 rounded-full px-4 py-2.5 text-center text-xs font-semibold">
+          Download Resume
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
+
+    <section class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div class="reveal lg:col-span-7">
+        <div class="open-to-work-badge mb-4 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-xs font-semibold">
+          <span class="open-to-work-dot" aria-hidden="true"></span>
+          OPEN TO WORK
+        </div>
+
+        <h1 class="text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-chestnut-950 sm:text-6xl">
+          <span class="bg-gradient-to-r from-chestnut-900 via-chestnut-800 to-chestnut-700 bg-clip-text text-transparent">Hariharan</span>
+          <span class="bg-gradient-to-r from-chestnut-700 via-chestnut-600 to-chestnut-500 bg-clip-text text-transparent">Thangarasu</span>
+        </h1>
+
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-chestnut-800 sm:text-lg">
+          Data Engineer with 1+ year of experience in cloud data engineering, ETL, data validation, and large-scale data processing across <span class="font-semibold text-chestnut-950">AWS, Snowflake, Databricks, dbt Core,</span> and <span class="font-semibold text-chestnut-950">Apache Airflow</span>.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a id="heroDownloadResumeBtn" href="./Hariharan_Data_Engineer_Resume.pdf" download="Hariharan_Data_Engineer_Resume.pdf" class="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold">
+            Download Resume
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+            </svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-chestnut-700 hover:text-chestnut-950">
+            Get in Touch →
+          </a>
+        </div>
+
+        <div class="hero-metrics mt-9 grid grid-cols-3 gap-3 sm:max-w-lg sm:gap-4">
+          <div class="glass-card p-3.5 sm:p-4">
+            <div class="hero-metric-value">10M+</div>
+            <div class="hero-metric-label">Records Validated</div>
+          </div>
+          <div class="glass-card p-3.5 sm:p-4">
+            <div class="hero-metric-value">500+</div>
+            <div class="hero-metric-label">Tables Migrated</div>
+          </div>
+          <div class="glass-card p-3.5 sm:p-4">
+            <div class="hero-metric-value">6</div>
+            <div class="hero-metric-label">Certificates</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-5">
+        <div class="liquid-surface hero-portrait-shell rounded-[2rem] p-2 sm:p-2.5">
+          <div class="hero-portrait-image relative aspect-[4/4.25] w-full overflow-hidden rounded-[1.5rem] border border-white/75 bg-chestnut-100">
+            <img
+              id="heroPortrait"
+              src="./images/Hero.jpg"
+              alt="Hariharan Thangarasu Portrait"
+              class="h-full w-full object-cover"
+              onerror="this.src='https://placehold.co/600x640/F1E4DA/4B2F1B?text=Hariharan+T'"
+            />
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="mt-20 scroll-mt-24 sm:mt-24">
+      <div class="reveal">
+        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-chestnut-950 sm:text-3xl">Data Engineering Projects</h2>
+      </div>
+
+      <div id="projectsGrid" class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section id="experience" class="mt-20 scroll-mt-24 sm:mt-24">
+      <div class="reveal">
+        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-chestnut-950 sm:text-3xl">Experience & Education</h2>
+      </div>
+
+      <div class="mt-8 grid gap-5">
+        <div class="reveal glass-card p-6 sm:p-7">
+          <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+            <div>
+              <h3 class="text-lg font-bold text-chestnut-950">Data Engineer | Data Quality & ETL — Tata Consultancy Services Limited</h3>
+              <p class="text-sm font-medium text-chestnut-600">Chennai, India</p>
+            </div>
+            <span class="w-fit shrink-0 whitespace-nowrap rounded-full bg-chestnut-100 px-3 py-1 font-mono text-xs font-semibold text-chestnut-700">
+              02/2025 – 05/2026
+            </span>
+          </div>
+
+          <ul class="mt-5 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-chestnut-900 marker:text-chestnut-500">
+            <li>Executed Informatica ETL jobs on Unix servers (PuTTY, WinSCP), using parameter files and Oracle SQL to generate target files and load them into GCP (GCS, BigQuery).</li>
+            <li>Performed SQL-based data validation and reconciliation using Oracle SQL, MySQL, and BigQuery for ETL pipelines processing <span class="font-semibold">10M+ records</span>.</li>
+            <li>Validated end-to-end migration of <span class="font-semibold">140+ tables</span> from Informatica to Google Cloud Platform (BigQuery, GCS) across row counts, schemas, data types, and data reconciliation.</li>
+            <li>Validated Apache Airflow job schedules post-migration, confirming trigger timing, task dependencies, and execution reliability.</li>
+            <li>Performed large-scale data profiling across operational and inventory analytics datasets, partnering with business analysts and documenting validation rules.</li>
+          </ul>
+
+          <div class="mt-5 rounded-xl border border-chestnut-200 bg-chestnut-50/90 p-3.5">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-chestnut-700">TCS Award & Recognition</p>
+            <p class="mt-1 text-sm font-bold text-chestnut-950">Applause for Team Award — TCS</p>
+            <p class="text-xs text-chestnut-700">Recognized for dedication, commitment, and outstanding contribution to the team.</p>
+          </div>
+        </div>
+
+        <div class="reveal glass-card p-6 sm:p-7">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-chestnut-600">Education</span>
+              <h3 class="mt-2 text-lg font-bold text-chestnut-950">Panimalar Engineering College</h3>
+              <p class="mt-1 text-sm font-semibold text-chestnut-800">B.Tech - Information Technology</p>
+            </div>
+            <p class="font-mono text-xs text-chestnut-600 sm:text-right">Chennai, India · 2020 – 2024</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="mt-20 scroll-mt-24 sm:mt-24">
+      <div class="reveal">
+        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-chestnut-950 sm:text-3xl">Technical Expertise</h2>
+      </div>
+
+      <div id="skillsGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section id="certifications" class="mt-20 scroll-mt-24 sm:mt-24">
+      <div class="reveal">
+        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-chestnut-950 sm:text-3xl">Certifications</h2>
+      </div>
+
+      <div id="certsGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section id="contact" class="mt-20 scroll-mt-24 sm:mt-24">
+      <div class="reveal">
+        <div class="contact-layout">
+          <div class="contact-intro">
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-chestnut-950 sm:text-3xl">
+              Let’s connect
+            </h2>
+          </div>
+
+          <div class="contact-links text-sm">
+            <a href="tel:9952884867" class="contact-link rounded-2xl border border-chestnut-200/90 bg-chestnut-50/75 px-4 py-3 backdrop-blur-md">
+              <span class="contact-icon contact-icon--phone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.3a1 1 0 0 1 .95.68l1.5 4.5a1 1 0 0 1-.5 1.2L8 10.5a11 11 0 0 0 5.5 5.5l1.12-2.25a1 1 0 0 1 1.2-.5l4.5 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.16 21 3 14.84 3 7V5Z" />
+                </svg>
+              </span>
+              <div class="contact-link-copy">
+                <span class="contact-label">Phone</span>
+                <span class="contact-value">9952884867</span>
+              </div>
+            </a>
+            <a href="mailto:hariharanthangarasu@gmail.com" class="contact-link rounded-2xl border border-chestnut-200/90 bg-chestnut-50/75 px-4 py-3 backdrop-blur-md">
+              <span class="contact-icon contact-icon--gmail" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#EA4335">
+                  <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+                </svg>
+              </span>
+              <div class="contact-link-copy">
+                <span class="contact-label">Gmail</span>
+                <span class="contact-value">hariharanthangarasu<wbr>@gmail.com</span>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/hariharan-thangarasu" target="_blank" rel="noopener noreferrer" class="contact-link rounded-2xl border border-chestnut-200/90 bg-chestnut-50/75 px-4 py-3 backdrop-blur-md">
+              <span class="contact-icon contact-icon--linkedin" aria-hidden="true">in</span>
+              <div class="contact-link-copy">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">View LinkedIn profile</span>
+              </div>
+            </a>
+            <a href="https://github.com/hariharan-2407" target="_blank" rel="noopener noreferrer" class="contact-link rounded-2xl border border-chestnut-200/90 bg-chestnut-50/75 px-4 py-3 backdrop-blur-md">
+              <span class="contact-icon contact-icon--github" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                </svg>
+              </span>
+              <div class="contact-link-copy">
+                <span class="contact-label">GitHub</span>
+                <span class="contact-value">View GitHub profile</span>
+              </div>
+            </a>
+            <a id="bottomViewResumeBtn" href="./Hariharan_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-link rounded-2xl border border-chestnut-200/90 bg-chestnut-50/75 px-4 py-3 backdrop-blur-md">
+              <span class="contact-icon contact-icon--resume" aria-hidden="true">PDF</span>
+              <div class="contact-link-copy">
+                <span class="contact-label">Resume</span>
+                <span class="contact-value">View resume PDF</span>
+              </div>
+            </a>
+            <a id="bottomDownloadResumeBtn" href="./Hariharan_Data_Engineer_Resume.pdf" download="Hariharan_Data_Engineer_Resume.pdf" class="contact-link rounded-2xl border border-chestnut-200/90 bg-chestnut-50/75 px-4 py-3 backdrop-blur-md">
+              <span class="contact-icon contact-icon--resume" aria-hidden="true">PDF</span>
+              <div class="contact-link-copy">
+                <span class="contact-label">Resume</span>
+                <span class="contact-value">Download resume</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="back-to-top-wrap">
+    <a class="site-footer-top" href="#top">
+      <span>Back to top</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-7 7 7-7 7 7" />
+      </svg>
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-copy">© <span id="yearSpan">2026</span> Hariharan Thangarasu. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- BLUEPRINT & SQL MODAL -->
+  <div id="blueprintModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-chestnut-950/60 p-3 backdrop-blur-sm sm:p-6">
+    <div class="modal-panel flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-chestnut-200 bg-chestnut-50">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-chestnut-200 bg-white/90 px-5 py-4 sm:px-6">
+        <div>
+          <span id="bpCategory" class="font-mono text-xs font-semibold uppercase tracking-wider text-chestnut-600"></span>
+          <h3 id="bpTitle" class="text-lg font-extrabold text-chestnut-950 sm:text-xl"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="bpGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-chestnut-300 bg-white px-3.5 py-2 text-xs font-semibold text-chestnut-900 transition-colors hover:bg-chestnut-100">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+            GitHub
+          </a>
+          <button id="closeBpBtn" type="button" class="rounded-full bg-chestnut-200/70 px-3.5 py-2 text-xs font-semibold text-chestnut-900 hover:bg-chestnut-300/70">
+            <svg class="mr-1 inline h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-chestnut-200/80 bg-chestnut-100/60 px-5 py-2.5 sm:px-6">
+        <div class="grid grid-cols-3 gap-2">
+          <button id="tabArchBtn" type="button" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-chestnut-700 px-3 py-1.5 text-center text-xs font-semibold leading-tight text-chestnut-50">
+            Architecture Flow
+          </button>
+          <button id="tabExplanationBtn" type="button" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-white px-3 py-1.5 text-center text-xs font-semibold leading-tight text-chestnut-800 hover:bg-chestnut-100">
+            Explanation
+          </button>
+          <button id="tabCodeBtn" type="button" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-white px-3 py-1.5 text-center text-xs font-semibold leading-tight text-chestnut-800 hover:bg-chestnut-100">
+            SQL / Pipeline
+          </button>
+        </div>
+
+        <div id="zoomControls" class="flex items-center gap-1.5">
+          <button id="zoomOutBtn" type="button" class="rounded-lg border border-chestnut-300 bg-white px-2.5 py-1 font-mono text-xs font-bold text-chestnut-800 hover:bg-chestnut-100">-</button>
+          <button id="zoomResetBtn" type="button" class="rounded-lg border border-chestnut-300 bg-white px-2.5 py-1 font-mono text-xs font-semibold text-chestnut-800 hover:bg-chestnut-100">100%</button>
+          <button id="zoomInBtn" type="button" class="rounded-lg border border-chestnut-300 bg-white px-2.5 py-1 font-mono text-xs font-bold text-chestnut-800 hover:bg-chestnut-100">+</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-hidden overflow-y-auto p-5 sm:p-6">
+        <div id="blueprintTabStage">
+          <div id="tabArchContent">
+            <div class="overflow-hidden rounded-2xl border border-chestnut-200 bg-white p-3">
+              <img
+                id="bpImage"
+                src=""
+                alt="Project Architecture Blueprint"
+                class="mx-auto max-h-[56vh] w-auto max-w-full origin-top rounded-xl object-contain transition-transform duration-200"
+                onerror="this.src='https://placehold.co/1200x620/F1E4DA/4B2F1B?text=Architecture+Blueprint'"
+              />
+            </div>
+          </div>
+
+          <div id="tabExplanationContent" class="hidden">
+            <div class="rounded-2xl border border-chestnut-200 bg-white/90 p-5">
+              <h4 class="text-sm font-bold text-chestnut-950">Key Engineering Highlights</h4>
+              <ul id="bpHighlights" class="mt-3 list-disc space-y-2 pl-5 text-sm text-chestnut-800 marker:text-chestnut-500"></ul>
+            </div>
+          </div>
+
+          <div id="tabCodeContent" class="hidden">
+            <div class="overflow-hidden rounded-2xl border border-chestnut-800 bg-chestnut-950">
+              <div class="flex items-center justify-between border-b border-chestnut-800 px-4 py-2.5">
+                <span id="bpFilename" class="font-mono text-xs text-chestnut-200">pipeline.sql</span>
+                <button id="copyCodeBtn" type="button" class="rounded-full bg-chestnut-700 px-3 py-1 text-xs font-semibold text-chestnut-50 hover:bg-chestnut-600">
+                  Copy Snippet
+                </button>
+              </div>
+              <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-chestnut-100 sm:text-sm"><code id="bpCode"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 translate-y-4 rounded-full bg-chestnut-950 px-4 py-2.5 text-xs font-semibold text-chestnut-50 opacity-0 transition-all duration-200">
+    Copied!
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
