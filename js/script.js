@@ -75,12 +75,13 @@ GROUP BY pickup_zone_id;`,
     ];
 
     const CERTS = [
-      { issuer: 'AWS', title: 'AWS Certified: Data Engineer - Associate', meta: 'Cloud Data Engineering' },
-      { issuer: 'Microsoft', title: 'Microsoft Certified: Azure Data Fundamentals', meta: 'DP-900' },
-      { issuer: 'Microsoft', title: 'Microsoft Certified: Azure Fundamentals', meta: 'AZ-900' },
-      { issuer: 'Microsoft', title: 'Microsoft Certified: Power Platform Foundations', meta: 'PL-900' },
-      { issuer: 'HackerRank', title: 'SQL Certificate (Intermediate)', meta: 'Joins, Aggregations & Querying' },
-      { issuer: 'HackerRank', title: 'SQL Certificate (Basic)', meta: 'SQL Foundations' },
+      { issuer: 'AWS', title: 'AWS Certified: Data Engineer - Associate', meta: 'Cloud Data Engineering', url: 'https://drive.google.com/file/d/1nNrUhJLgD__HdacrNyIvXIhMtG7SxQXx/view' },
+      { issuer: 'Microsoft', title: 'Microsoft Certified: Azure Data Fundamentals', meta: 'DP-900', url: 'https://learn.microsoft.com/api/credentials/share/en-us/HariharanThangarasu-5136/407AD5E8DEB6A12B?sharingId=8B54BA5A16FB4BE4' },
+      { issuer: 'Microsoft', title: 'Microsoft Certified: Azure Fundamentals', meta: 'AZ-900', url: 'https://learn.microsoft.com/api/credentials/share/en-us/HariharanThangarasu-5136/568D3B3BD4005667?sharingId=8B54BA5A16FB4BE4' },
+      { issuer: 'Microsoft', title: 'Microsoft Certified: Power Platform Foundations', meta: 'PL-900', url: 'https://learn.microsoft.com/en-us/users/hariharanthangarasu-5136/credentials/89d6ea0020b74929' },
+      { issuer: 'HackerRank', title: 'SQL Certificate (Advanced)', meta: 'Advanced SQL', url: 'https://www.hackerrank.com/certificates/219010344f36' },
+      { issuer: 'HackerRank', title: 'SQL Certificate (Intermediate)', meta: 'Joins, Aggregations & Querying', url: 'https://www.hackerrank.com/certificates/c9d6fa4910bb' },
+      { issuer: 'HackerRank', title: 'SQL Certificate (Basic)', meta: 'SQL Foundations', url: 'https://www.hackerrank.com/certificates/0cd37c21fea8' },
     ];
 
     const CERT_LOGOS = {
@@ -192,11 +193,11 @@ GROUP BY pickup_zone_id;`,
       const grid = document.getElementById('certsGrid');
       if (!grid) return;
       grid.innerHTML = CERTS.map((c) => `
-        <div class="reveal glass-card">
+        <a class="reveal glass-card" href="${c.url}" target="_blank" rel="noopener noreferrer" aria-label="View ${c.title} certificate (opens in a new tab)">
           <h3>${c.title}</h3>
           <p>${c.meta}</p>
           ${CERT_LOGOS[c.issuer]}
-        </div>
+        </a>
       `).join('');
     }
 
@@ -314,8 +315,14 @@ GROUP BY pickup_zone_id;`,
         trailSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
 
         const clampX = (x) => Math.max(rocketRadius, Math.min(width - rocketRadius, x));
-        const pageRect = (element) => {
-          const rect = element.getBoundingClientRect();
+        const pageRect = (element, useTextBounds = false) => {
+          let rect = element.getBoundingClientRect();
+          if (useTextBounds) {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const textRect = range.getBoundingClientRect();
+            if (textRect.width && textRect.height) rect = textRect;
+          }
           const reveal = element.closest('.reveal');
           const transform = reveal ? getComputedStyle(reveal).transform : 'none';
           const revealOffsetY = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42;
@@ -328,7 +335,7 @@ GROUP BY pickup_zone_id;`,
             height: rect.height,
           };
         };
-        const nameRect = pageRect(name);
+        const nameRect = pageRect(name, true);
         const points = [{
           x: clampX(nameRect.right + rocketClearance),
           y: nameRect.top + nameRect.height / 2,
@@ -337,7 +344,7 @@ GROUP BY pickup_zone_id;`,
         const headingMarks = [];
 
         headings.forEach((heading, index) => {
-          const rect = pageRect(heading);
+          const rect = pageRect(heading, true);
           const section = heading.closest('section');
           const sectionRect = pageRect(section);
           const isContact = index === headings.length - 1;
@@ -353,14 +360,9 @@ GROUP BY pickup_zone_id;`,
           };
           detours.push(detour);
           points.push(detour, headingPoint);
-          const visibleSectionHeight = Math.min(sectionRect.height, window.innerHeight) * 0.9;
-          const visibilityScrollTop = sectionRect.top - (window.innerHeight - visibleSectionHeight);
           const anchorOffset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
           const anchorScrollTop = sectionRect.top - anchorOffset;
-          const arrivalScrollTop = Math.max(
-            0,
-            Math.min(maxScroll, Math.max(visibilityScrollTop, anchorScrollTop)),
-          );
+          const arrivalScrollTop = Math.max(0, Math.min(maxScroll, anchorScrollTop));
           headingMarks.push({
             pointIndex: points.length - 1,
             arrivalScrollTop,
