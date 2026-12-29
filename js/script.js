@@ -36,6 +36,7 @@ GROUP BY pickup_zone_id;`,
         stack: ['Snowflake', 'dbt Core', 'Jinja', 'AWS S3', 'SQL'],
         githubUrl: 'https://github.com/HariHaran-2407/Airbnb_Snowflake_DBT_Data_Engineer_Project/tree/main',
         highlights: [
+          'Loaded S3 CSV data into Snowflake using COPY INTO, with incremental dbt Core models, SCD Type 2 snapshots, Jinja macros, and One Big Table (OBT) modeling.',
           'Configured external stages, file formats, and COPY INTO for Snowflake ingestion.',
           'Implemented incremental Bronze/Silver models and dbt snapshots for SCD Type 2 history.',
           'Added Jinja price-categorization macros, loop-driven OBT, and ephemeral Gold models.',
@@ -67,11 +68,13 @@ GROUP BY pickup_zone_id;`,
 
     const SKILLS = [
       { group: 'Languages & Querying', items: ['Python', 'SQL', 'MySQL', 'Oracle SQL'] },
-      { group: 'Data Engineering & ETL', items: ['ETL / ELT Pipelines', 'Informatica', 'Apache Spark', 'PySpark', 'dbt Core', 'REST API Integration'] },
+      { group: 'Data Engineering & ETL', items: ['ETL / ELT Pipelines', 'Informatica', 'Apache Spark', 'PySpark', 'REST API Integration'] },
       { group: 'Cloud & Data Platforms', items: ['AWS S3', 'AWS Glue', 'Glue Crawlers', 'Athena', 'Databricks', 'GCS', 'BigQuery'] },
       { group: 'Snowflake', items: ['Snowsight', 'Virtual Warehouses', 'External Stages', 'File Formats', 'COPY INTO'] },
-      { group: 'dbt & Orchestration', items: ['Incremental Models', 'Snapshots (SCD Type 2)', 'Jinja Macros', 'Apache Airflow', 'DAG Development'] },
-      { group: 'Modeling & DevOps', items: ['Star Schema', 'Medallion Architecture', 'Git & GitHub', 'Data Reconciliation', 'PuTTY', 'WinSCP'] },
+      { group: 'dbt Core', items: ['Incremental Models', 'Snapshots (SCD Type 2)', 'Jinja Macros'] },
+      { group: 'Apache Airflow', items: ['DAG Development'] },
+      { group: 'Version Control', items: ['Git', 'GitHub'] },
+      { group: 'Modeling & DevOps', items: ['Star Schema', 'Medallion Architecture', 'Data Reconciliation', 'PuTTY', 'WinSCP'] },
     ];
 
     const CERTS = [
@@ -201,6 +204,50 @@ GROUP BY pickup_zone_id;`,
       `).join('');
     }
 
+    function initializeMetricCounters() {
+      const metrics = document.querySelectorAll('.hero-metric-value[data-count]');
+      const formatter = new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 });
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const duration = 1600;
+
+      const setFinalValue = (metric) => {
+        const target = Number(metric.dataset.count);
+        metric.textContent = `${formatter.format(target)}${metric.dataset.suffix || ''}`;
+      };
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        metrics.forEach(setFinalValue);
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const metric = entry.target;
+          const target = Number(metric.dataset.count);
+          const suffix = metric.dataset.suffix || '';
+          const startTime = performance.now();
+
+          const updateCounter = (now) => {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const easedProgress = 1 - ((1 - progress) ** 3);
+            const currentValue = Math.round(target * easedProgress);
+            metric.textContent = `${formatter.format(currentValue)}${progress === 1 ? suffix : ''}`;
+
+            if (progress < 1) {
+              window.requestAnimationFrame(updateCounter);
+            }
+          };
+
+          metric.textContent = '0';
+          window.requestAnimationFrame(updateCounter);
+          observer.unobserve(metric);
+        });
+      }, { threshold: 0.5 });
+
+      metrics.forEach((metric) => observer.observe(metric));
+    }
+
     let currentZoom = 1;
     function setZoom(z) {
       currentZoom = Math.min(2.2, Math.max(0.6, z));
@@ -282,6 +329,7 @@ GROUP BY pickup_zone_id;`,
       renderProjects();
       renderSkills();
       renderCerts();
+      initializeMetricCounters();
 
       const heroSection = document.querySelector('main#top > section:first-child');
       const nav = document.querySelector('.glass-nav');
