@@ -66,16 +66,16 @@ GROUP BY pickup_zone_id;`,
       },
     ];
 
-    const SKILLS = [
-      { group: 'Languages & Querying', items: ['Python', 'SQL', 'MySQL', 'Oracle SQL'] },
-      { group: 'Data Engineering & ETL', items: ['ETL / ELT Pipelines', 'Informatica', 'Apache Spark', 'PySpark', 'REST API Integration'] },
-      { group: 'Cloud & Data Platforms', items: ['AWS S3', 'AWS Glue', 'Glue Crawlers', 'Athena', 'Databricks', 'GCS', 'BigQuery'] },
-      { group: 'Snowflake', items: ['Snowsight', 'Virtual Warehouses', 'External Stages', 'File Formats', 'COPY INTO'] },
-      { group: 'dbt Core', items: ['Incremental Models', 'Snapshots (SCD Type 2)', 'Jinja Macros'] },
-      { group: 'Apache Airflow', items: ['DAG Development'] },
-      { group: 'Version Control', items: ['Git', 'GitHub'] },
-      { group: 'Modeling & DevOps', items: ['Star Schema', 'Medallion Architecture', 'Data Reconciliation', 'PuTTY', 'WinSCP'] },
-    ];
+      const SKILLS = [
+        { group: 'Languages & Querying', items: ['Python', 'SQL', 'MySQL', 'Oracle SQL'] },
+        { group: 'Data Engineering & ETL', items: ['ETL / ELT Pipelines', 'Informatica', 'Apache Spark', 'PySpark', 'REST API Integration'] },
+        { group: 'Cloud & Data Platforms', items: ['AWS S3', 'AWS Glue', 'Glue Crawlers', 'Athena', 'Databricks', 'GCS', 'BigQuery'] },
+        { group: 'Snowflake', items: ['Snowsight', 'Virtual Warehouses', 'External Stages', 'File Formats', 'COPY INTO'] },
+        { group: 'dbt Core', items: ['Incremental Models', 'Snapshots (SCD Type 2)', 'Jinja Macros'] },
+        { group: 'Orchestration', items: ['Apache Airflow','DAG Development'] },
+        { group: 'Version Control', items: ['Git', 'GitHub'] },
+        { group: 'Modeling & DevOps', items: ['Star Schema', 'Medallion Architecture', 'Data Reconciliation', 'PuTTY', 'WinSCP'] },
+      ];
 
     const CERTS = [
       { issuer: 'AWS', title: 'AWS Certified: Data Engineer - Associate', meta: 'Cloud Data Engineering', url: 'https://drive.google.com/file/d/1nNrUhJLgD__HdacrNyIvXIhMtG7SxQXx/view' },
@@ -164,9 +164,12 @@ GROUP BY pickup_zone_id;`,
             </div>
             <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-chestnut-200/80 pt-4">
               <button type="button" data-project-id="${p.id}" class="open-bp-btn btn-primary flex-1 rounded-full px-4 py-2 text-xs font-semibold">
-                Open Blueprint & SQL
+                View Architecture & SQL
               </button>
-              <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-chestnut-300 bg-chestnut-50 px-3.5 py-2 text-xs font-semibold text-chestnut-900 transition-colors hover:bg-chestnut-100">
+              <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="github-link-button inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold">
+                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" clip-rule="evenodd" />
+                </svg>
                 GitHub
               </a>
             </div>
@@ -282,7 +285,7 @@ GROUP BY pickup_zone_id;`,
         { name: 'explanation', button: 'tabExplanationBtn', content: 'tabExplanationContent' },
         { name: 'code', button: 'tabCodeBtn', content: 'tabCodeContent' },
       ];
-      const activeClass = 'inline-flex h-10 w-full items-center justify-center rounded-full bg-chestnut-700 px-3 py-1.5 text-center text-xs font-semibold leading-tight text-chestnut-50';
+      const activeClass = 'btn-brown inline-flex h-10 w-full items-center justify-center rounded-full px-3 py-1.5 text-center text-xs font-semibold leading-tight';
       const inactiveClass = 'inline-flex h-10 w-full items-center justify-center rounded-full bg-white px-3 py-1.5 text-center text-xs font-semibold leading-tight text-chestnut-800 hover:bg-chestnut-100';
 
       tabs.forEach(({ name, button, content }) => {

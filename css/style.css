@@ -199,6 +199,33 @@ main section[id] > .reveal:first-child:not(.liquid-surface) h2 {
 #projectsGrid,
 #certsGrid { margin-top:1.5rem; }
 
+.github-link-button {
+  border:1px solid var(--c-300);
+  background:#fff;
+  color:var(--c-900);
+  transition:
+    transform .2s ease,
+    color .2s ease,
+    background-color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+.github-link-button:hover,
+.github-link-button:focus-visible {
+  transform:translateY(-2px) scale(1.03);
+  border-color:#181717;
+  background:#181717;
+  color:#fff;
+  box-shadow:0 8px 18px rgba(24,23,23,.2);
+}
+.github-link-button svg {
+  transition:transform .35s cubic-bezier(.2,.75,.25,1);
+}
+.github-link-button:hover svg,
+.github-link-button:focus-visible svg {
+  transform:rotate(360deg);
+}
+
 .reveal {
   opacity:0;
   transform:translateY(22px);
@@ -208,38 +235,26 @@ main section[id] > .reveal:first-child:not(.liquid-surface) h2 {
 }
 .reveal.visible { opacity:1; transform:none; }
 
-.btn-primary {
-  background:linear-gradient(155deg,rgba(150,94,54,.96),rgba(75,47,27,.98));
+.btn-primary,
+.btn-brown {
+  background:linear-gradient(155deg,var(--c-600),var(--c-800));
   color:var(--c-50);
-  border:1px solid rgba(255,255,255,.34);
-  box-shadow:0 10px 22px rgba(112,71,41,.16),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(26,16,9,.2);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 8px 18px rgba(75,47,27,.14),inset 0 1px 0 rgba(255,255,255,.24);
   transition:
     transform .2s cubic-bezier(.2,.75,.25,1),
     background .2s ease,
+    border-color .2s ease,
     box-shadow .2s ease;
 }
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-brown:hover,
+.btn-primary:focus-visible,
+.btn-brown:focus-visible {
   transform:translateY(-2px);
-  background:var(--c-800);
-  border-color:var(--c-800);
-  box-shadow:0 16px 30px rgba(112,71,41,.22);
-}
-
-#heroDownloadResumeBtn {
-  border-color:rgba(112,71,41,.5);
-  transition:
-    transform .2s cubic-bezier(.2,.75,.25,1),
-    box-shadow .2s ease,
-    background-color .2s ease,
-    border-color .2s ease;
-}
-#heroDownloadResumeBtn:hover,
-#heroDownloadResumeBtn:focus-visible,
-#heroDownloadResumeBtn:active {
-  background:linear-gradient(155deg,#965E36,#704729);
-  border-color:#704729;
-  color:var(--c-50);
-  box-shadow:0 14px 28px rgba(112,71,41,.26);
+  border-color:rgba(112,71,41,.42);
+  background:linear-gradient(155deg,var(--c-700),var(--c-900));
+  box-shadow:0 12px 24px rgba(75,47,27,.2),inset 0 1px 0 rgba(255,255,255,.2);
 }
 
 /* Hero */
@@ -720,6 +735,7 @@ main section[id] > .reveal:first-child:not(.liquid-surface) h2::after {
   font-size:.58rem;
   font-weight:800;
   letter-spacing:.04em;
+  transition:transform .35s cubic-bezier(.2,.75,.25,1),border-color .2s ease,background-color .2s ease;
 }
 #contact .contact-link-copy {
   display:flex;
@@ -732,6 +748,7 @@ main section[id] > .reveal:first-child:not(.liquid-surface) h2::after {
   letter-spacing:.1em;
   font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
   font-size:.68rem;
+  font-weight:750;
   line-height:1.2;
   text-transform:uppercase;
 }
@@ -744,9 +761,123 @@ main section[id] > .reveal:first-child:not(.liquid-surface) h2::after {
   line-height:1.45;
 }
 #contact .contact-link:hover .contact-value { color:var(--c-600); }
+#contact .contact-link--phone:hover,
+#contact .contact-link--phone:focus-visible {
+  border-color:#15803d;
+  background:#16a34a;
+  box-shadow:0 18px 38px rgba(22,163,74,.2);
+}
+#contact .contact-link--phone:hover .contact-label,
+#contact .contact-link--phone:hover .contact-value,
+#contact .contact-link--phone:focus-visible .contact-label,
+#contact .contact-link--phone:focus-visible .contact-value { color:#fff; }
+#contact .contact-link--phone:hover .contact-icon--phone,
+#contact .contact-link--phone:focus-visible .contact-icon--phone {
+  border-color:#fff;
+  background:#fff;
+  color:#15803d;
+}
+#contact .contact-icon--phone svg {
+  transition:transform .24s cubic-bezier(.2,.75,.25,1);
+}
+#contact .contact-link--phone:hover .contact-icon--phone svg,
+#contact .contact-link--phone:focus-visible .contact-icon--phone svg {
+  transform:rotate(-12deg) scale(1.08);
+}
+#contact .contact-link--gmail:hover,
+#contact .contact-link--gmail:focus-visible {
+  border-color:#c5221f;
+  background:#ea4335;
+  color:#fff;
+  box-shadow:0 18px 38px rgba(234,67,53,.2);
+}
+#contact .contact-link--gmail:hover .contact-icon--gmail,
+#contact .contact-link--gmail:focus-visible .contact-icon--gmail {
+  border-color:#fff;
+  background:#fff;
+}
+#contact .contact-icon--gmail svg {
+  transform-origin:center;
+  transition:transform .3s cubic-bezier(.2,.75,.25,1);
+}
+#contact .contact-link--gmail:hover .contact-icon--gmail svg,
+#contact .contact-link--gmail:focus-visible .contact-icon--gmail svg {
+  transform:rotate(-10deg) scale(1.14);
+}
+#contact .contact-link--gmail:hover .contact-label,
+#contact .contact-link--gmail:hover .contact-value,
+#contact .contact-link--gmail:focus-visible .contact-label,
+#contact .contact-link--gmail:focus-visible .contact-value { color:#fff; }
+#contact .contact-link--linkedin:hover,
+#contact .contact-link--linkedin:focus-visible {
+  border-color:#084d92;
+  background:#0a66c2;
+  color:#fff;
+  box-shadow:0 18px 38px rgba(10,102,194,.2);
+}
+#contact .contact-link--linkedin:hover .contact-icon--linkedin,
+#contact .contact-link--linkedin:focus-visible .contact-icon--linkedin {
+  border-color:#fff;
+  background:#fff;
+  color:#0a66c2;
+}
+#contact .contact-icon--linkedin {
+  transition:transform .28s cubic-bezier(.2,.75,.25,1);
+}
+#contact .contact-link--linkedin:hover .contact-icon--linkedin,
+#contact .contact-link--linkedin:focus-visible .contact-icon--linkedin {
+  transform:translateY(-3px) scale(1.12);
+}
+#contact .contact-link--linkedin:hover .contact-label,
+#contact .contact-link--linkedin:hover .contact-value,
+#contact .contact-link--linkedin:focus-visible .contact-label,
+#contact .contact-link--linkedin:focus-visible .contact-value { color:#fff; }
+#contact .contact-link--github:hover,
+#contact .contact-link--github:focus-visible {
+  border-color:#181717;
+  background:#181717;
+  color:#fff;
+  box-shadow:0 18px 38px rgba(24,23,23,.2);
+}
+#contact .contact-link--github:hover .contact-label,
+#contact .contact-link--github:focus-visible .contact-label { color:rgba(255,255,255,.7); }
+#contact .contact-link--github:hover .contact-value,
+#contact .contact-link--github:focus-visible .contact-value { color:#fff; }
+#contact .contact-link--github:hover .contact-icon--github,
+#contact .contact-link--github:focus-visible .contact-icon--github {
+  border-color:rgba(255,255,255,.24);
+  background:#fff;
+  color:#181717;
+}
+#contact .contact-icon--github svg {
+  transition:transform .35s cubic-bezier(.2,.75,.25,1);
+}
+#contact .contact-link--github:hover .contact-icon--github svg,
+#contact .contact-link--github:focus-visible .contact-icon--github svg {
+  transform:rotate(360deg);
+}
 #contact .contact-link:focus-visible { outline-offset:3px; }
 #contact .resume-contact {
   align-items:center;
+}
+#contact .resume-contact:hover,
+#contact .resume-contact:focus-within {
+  transform:translateY(-4px);
+  border-color:#b42318;
+  background:#b42318;
+  color:#fff;
+  box-shadow:0 18px 38px rgba(180,35,24,.2);
+}
+#contact .resume-contact:hover .contact-icon--resume,
+#contact .resume-contact:focus-within .contact-icon--resume {
+  transform:rotate(360deg);
+  border-color:rgba(255,255,255,.24);
+  background:#fff;
+  color:#b42318;
+}
+#contact .resume-contact:hover .contact-label,
+#contact .resume-contact:focus-within .contact-label {
+  color:rgba(255,255,255,.7);
 }
 #contact .resume-actions {
   display:flex;
@@ -754,26 +885,21 @@ main section[id] > .reveal:first-child:not(.liquid-surface) h2::after {
   gap:.45rem;
   margin-top:.15rem;
 }
-#contact .resume-actions a {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:1.85rem;
-  border:1px solid rgba(112,71,41,.18);
-  border-radius:999px;
-  background:rgba(255,255,255,.78);
-  color:var(--c-800);
-  padding:.35rem .65rem;
-  font-size:.72rem;
-  font-weight:700;
-  text-decoration:none;
-  transition:background .18s ease,border-color .18s ease,color .18s ease;
+#contact .resume-actions .resume-action-button {
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
 }
-#contact .resume-actions a:hover,
-#contact .resume-actions a:focus-visible {
-  border-color:rgba(187,118,68,.42);
-  background:var(--c-100);
-  color:var(--c-950);
+#contact .resume-actions .resume-action-button:hover,
+#contact .resume-actions .resume-action-button:focus-visible {
+  transform:none;
+  box-shadow:none;
+}
+#contact .resume-actions .resume-action-button--view:hover,
+#contact .resume-actions .resume-action-button--view:focus-visible,
+#contact .resume-actions .resume-action-button--download:hover,
+#contact .resume-actions .resume-action-button--download:focus-visible {
+  border-color:#fda29b;
+  background:#fff1ef;
+  color:#b42318;
 }
 #contact h2 { margin:0; color:var(--c-950); font-size:clamp(1.65rem,3vw,2.15rem); }
 #contact :focus-visible { outline-color:var(--c-300); }
@@ -812,21 +938,10 @@ body footer.site-footer {
   justify-self:end;
   gap:.5rem;
   padding:.55rem .8rem;
-  border:1px solid rgba(255,255,255,.3);
   border-radius:999px;
-  background:linear-gradient(155deg,var(--c-600),var(--c-800));
-  color:var(--c-50);
   font-size:.72rem;
   font-weight:650;
   text-decoration:none;
-  box-shadow:0 8px 18px rgba(75,47,27,.14),inset 0 1px 0 rgba(255,255,255,.24);
-  transition:background-color .2s ease,border-color .2s ease,transform .2s ease;
-}
-.site-footer-top:hover {
-  transform:translateY(-2px);
-  border-color:rgba(112,71,41,.42);
-  background:linear-gradient(155deg,var(--c-700),var(--c-900));
-  box-shadow:0 12px 24px rgba(75,47,27,.2),inset 0 1px 0 rgba(255,255,255,.2);
 }
 .site-footer-top svg {
   width:1rem;
